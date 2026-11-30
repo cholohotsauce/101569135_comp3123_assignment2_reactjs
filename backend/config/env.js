@@ -1,6 +1,6 @@
 // Centralised, validated access to environment variables.
 // Secrets (JWT_SECRET, DB credentials) come ONLY from the environment / .env file.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const required = ['MONGODB_URI', 'JWT_SECRET'];
 const missing = required.filter((key) => !process.env[key]);
