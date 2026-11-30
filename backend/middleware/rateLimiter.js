@@ -13,6 +13,8 @@ const authLimiter = rateLimit({
   limit: authRateLimit.max,
   standardHeaders: 'draft-7', // RateLimit + Retry-After headers
   legacyHeaders: false,
+  // Only failed attempts (4xx/5xx) count, so normal users are not locked out but guessing is.
+  skipSuccessfulRequests: true,
   handler: handler('Too many login or signup attempts. Please wait a few minutes and try again.'),
 });
 
