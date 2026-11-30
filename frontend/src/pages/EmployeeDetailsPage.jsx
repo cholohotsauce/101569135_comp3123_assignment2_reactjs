@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Avatar, Box, Button, Divider, Grid, Paper, Stack, Typography } from '@mui/material';
+import { Avatar, Box, Button, Divider, Paper, Stack, Typography } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';

@@ -37,7 +37,7 @@ export default function LoginPage() {
       const data = await loginRequest({ identifier: form.identifier.trim(), password: form.password });
       login(data.token, data.user); // token saved to localStorage (never logged)
       enqueueSnackbar(`Welcome back, ${data.user.username}!`, { variant: 'success' });
-      navigate(location.state?.from || '/employees', { replace: true });
+      navigate('/employees', { replace: true }); // spec: after login go to the Employee List
     } catch (err) {
       // 401 invalid credentials, 400 validation, 429 rate limit, network errors
       setServerError(getErrorMessage(err));

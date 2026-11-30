@@ -20,13 +20,13 @@ export default function NavBar() {
   return (
     <AppBar position="sticky" color="primary">
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ gap: 1, flexWrap: 'wrap', py: { xs: 1, sm: 0 } }}>
+        <Toolbar disableGutters sx={{ gap: { xs: 0.5, sm: 1 }, flexWrap: 'wrap', py: { xs: 1, sm: 0 } }}>
           <BadgeIcon aria-hidden />
           <Typography
             component={RouterLink}
             to={isAuthenticated ? '/employees' : '/login'}
             variant="h6"
-            sx={{ color: 'inherit', textDecoration: 'none', fontWeight: 700, mr: 2 }}
+            sx={{ color: 'inherit', textDecoration: 'none', fontWeight: 700, mr: 2, fontSize: { xs: '1.05rem', sm: '1.25rem' } }}
           >
             Employee Manager
           </Typography>
@@ -36,7 +36,7 @@ export default function NavBar() {
               <Button component={NavLink} to="/employees" end sx={navButtonSx}>
                 Employees
               </Button>
-              <Button component={NavLink} to="/employees/add" sx={navButtonSx}>
+              <Button component={NavLink} to="/employees/add" sx={{ ...navButtonSx, display: { xs: 'none', sm: 'inline-flex' } }}>
                 Add employee
               </Button>
               {user?.username && (

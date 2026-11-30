@@ -21,12 +21,13 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(readInitialSession);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
 
   const login = useCallback((token, user) => {
     saveSession(token, user);
+    closeSnackbar(); // drop old "session expired" messages
     setSession({ token, user });
-  }, []);
+  }, [closeSnackbar]);
 
   // Clears token + user + cached employee data, then replaces history with /login
   // so the browser Back button cannot show protected pages afterwards.

@@ -18,7 +18,7 @@ export default function EmployeeTable({ employees, onDelete, caption }) {
         <TableHead>
           <TableRow sx={{ '& th': { fontWeight: 700, bgcolor: 'grey.50' } }}>
             <TableCell>Employee</TableCell>
-            <TableCell>Position</TableCell>
+            <TableCell sx={{ display: { xs: 'none', sm: 'table-cell' } }}>Position</TableCell>
             <TableCell sx={{ display: { xs: 'none', sm: 'table-cell' } }}>Department</TableCell>
             <TableCell sx={hideOnMobile} align="right">
               Salary
@@ -40,16 +40,20 @@ export default function EmployeeTable({ employees, onDelete, caption }) {
                     <Typography variant="body2" color="text.secondary" noWrap sx={{ display: { xs: 'none', sm: 'block' } }}>
                       {e.email}
                     </Typography>
+                    {/* On phones the position/department columns are hidden, so show them here */}
+                    <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'block', sm: 'none' } }}>
+                      {e.position} · {e.department}
+                    </Typography>
                   </Box>
                 </Stack>
               </TableCell>
-              <TableCell>{e.position}</TableCell>
+              <TableCell sx={{ display: { xs: 'none', sm: 'table-cell' } }}>{e.position}</TableCell>
               <TableCell sx={{ display: { xs: 'none', sm: 'table-cell' } }}>{e.department}</TableCell>
               <TableCell sx={hideOnMobile} align="right">
                 {formatSalary(e.salary)}
               </TableCell>
               <TableCell sx={hideOnMobile}>{formatDate(e.date_of_joining)}</TableCell>
-              <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+              <TableCell align="right" sx={{ whiteSpace: 'nowrap', px: { xs: 0.5, sm: 2 }, '& .MuiIconButton-root': { p: { xs: 0.75, sm: 1 } } }}>
                 <Tooltip title="View">
                   <IconButton component={RouterLink} to={`/employees/${e._id}`} aria-label={`View ${fullName(e)}`} color="primary">
                     <VisibilityIcon />
