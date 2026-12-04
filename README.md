@@ -123,6 +123,8 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 docker compose up --build
 ```
 
+Shortcut for steps 2 and 3a on macOS/Linux: `./setup.sh` creates `.env` with a random `JWT_SECRET` on first run and then runs `docker compose up --build`.
+
 This builds and starts all four services. The frontend waits until the backend's health check passes, and the backend waits until MongoDB is healthy.
 
 | Service | URL |
@@ -351,6 +353,51 @@ Returns `503` with `"status": "degraded"` when MongoDB is unreachable. The backe
 
 - **Postman/newman:** 47 requests and 70 assertions, run in order: signup/login (success, duplicate 409, invalid 400, wrong password 401, malformed JSON 400), employees CRUD with picture upload, wrong file type and too-large file (400), picture replaced and old file deleted, search (department, partial position, both, no match `[]`, regex characters escaped, missing params 400), **two-user checks** (User B gets 403 for view/update/replace picture/delete of User A's employee; lists and searches never contain the other user's employees), delete 204 with picture removal, CORS allowed/blocked origin, unknown route 404 and the 429 rate limit.
 - **Through the UI:** signup/login validation, add/view/update/delete, search and clear, upload preview and rejected files, two users opening each other's `/employees/<id>` URLs (shows "Access denied"), logout + Back button, invalid/expired token redirect, 429 message on the login form, and mobile width.
+
+### Screenshots
+
+All evidence screenshots are in [`screenshots/`](screenshots/). Test accounts: `usera` / `userb`, password `Password1`.
+
+| Screenshot | Shows |
+|---|---|
+| [00-docker-compose-ps.png](screenshots/00-docker-compose-ps.png) | All four Compose services running (backend and mongo healthy) |
+| [01-health-check.png](screenshots/01-health-check.png) | Health check `GET /health` |
+| [02-signup-validation.png](screenshots/02-signup-validation.png) | Signup client-side validation errors |
+| [03-signup-duplicate-409.png](screenshots/03-signup-duplicate-409.png) | Duplicate username (409) |
+| [03a-signup-success.png](screenshots/03a-signup-success.png) | Signup success, redirected to login |
+| [04-login-invalid.png](screenshots/04-login-invalid.png) | Invalid credentials (401) |
+| [05-empty-list.png](screenshots/05-empty-list.png) | After login: empty state |
+| [06-add-validation.png](screenshots/06-add-validation.png) | Add employee validation errors |
+| [07-add-picture-preview.png](screenshots/07-add-picture-preview.png) | Picture preview before upload |
+| [08-employee-details.png](screenshots/08-employee-details.png) | Employee details with picture |
+| [09-upload-wrong-type.png](screenshots/09-upload-wrong-type.png) | Rejected file type |
+| [10-upload-too-large.png](screenshots/10-upload-too-large.png) | Rejected file over 2 MB |
+| [11-employee-list.png](screenshots/11-employee-list.png) | Employee list with thumbnails and placeholder |
+| [12-search-department.png](screenshots/12-search-department.png) | Search by department ("eng") |
+| [13-search-both.png](screenshots/13-search-both.png) | Search by department and position |
+| [14-search-no-results.png](screenshots/14-search-no-results.png) | Search with no results |
+| [15-update-form.png](screenshots/15-update-form.png) | Update form pre-filled |
+| [16-update-success.png](screenshots/16-update-success.png) | Update saved, picture replaced |
+| [17-delete-confirm.png](screenshots/17-delete-confirm.png) | Delete confirmation dialog |
+| [18-after-delete.png](screenshots/18-after-delete.png) | List after delete |
+| [19-logout-back-button.png](screenshots/19-logout-back-button.png) | After logout, the Back button stays on login |
+| [20-protected-route-redirect.png](screenshots/20-protected-route-redirect.png) | Visiting /employees while logged out redirects to /login |
+| [21-userB-empty-list.png](screenshots/21-userB-empty-list.png) | User B sees none of User A's employees |
+| [22-userB-search.png](screenshots/22-userB-search.png) | User B's search only returns User B's employee |
+| [23-userB-view-A-denied.png](screenshots/23-userB-view-A-denied.png) | User B opening User A's employee URL: Access denied (403) |
+| [24-userB-edit-A-denied.png](screenshots/24-userB-edit-A-denied.png) | User B opening User A's edit URL: Access denied (403) |
+| [25-userA-list-again.png](screenshots/25-userA-list-again.png) | User A sees only User A's employees |
+| [26-userA-search.png](screenshots/26-userA-search.png) | User A's search excludes User B's employee |
+| [27-invalid-token-redirect.png](screenshots/27-invalid-token-redirect.png) | Invalid token: session cleared, redirected to login |
+| [28-mobile-view.png](screenshots/28-mobile-view.png) | Responsive layout at phone width |
+| [29-db-users-hashed.png](screenshots/29-db-users-hashed.png) | MongoDB users with bcrypt-hashed passwords |
+| [30-db-employees.png](screenshots/30-db-employees.png) | MongoDB employees with `user` owner and `profile_picture` |
+| [31-db-ownership.png](screenshots/31-db-ownership.png) | Employee document: `user` references User A's `_id` |
+| [32-logs.png](screenshots/32-logs.png) | Local log file entries (no passwords or tokens) |
+| [33-rate-limit-429.png](screenshots/33-rate-limit-429.png) | Rate limit (429) message in the UI |
+| [34-postman-summary.png](screenshots/34-postman-summary.png) | Postman/newman run: all assertions pass |
+| [35-postman-two-user.png](screenshots/35-postman-two-user.png) | Postman two-user authorization tests (403s) |
+| [36-postman-429.png](screenshots/36-postman-429.png) | Postman rate-limit test reaching 429 |
 
 ### Screenshot checklist for submission
 
